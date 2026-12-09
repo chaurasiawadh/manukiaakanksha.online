@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="couple-logo-180.png">
 <meta name="theme-color" content="#6e1020">
 <meta property="og:title" content="Manu ki Aakanksha">
-<meta name="description" content="With the blessings of our families, Aakanksha &amp; Manu invite you to celebrate their wedding · 27 January 2027 · Tulsi Heera Palace, Varanasi">
-<meta property="og:description" content="With the blessings of our families, Aakanksha &amp; Manu invite you to celebrate their wedding · 27 January 2027 · Tulsi Heera Palace, Varanasi">
+<meta name="description" content="Together with their families, Aakanksha &amp; Manu request the pleasure of your company as they begin their journey together. 27 January 2027 · Tulsi Heera Palace, Varanasi">
+<meta property="og:description" content="Together with their families, Aakanksha &amp; Manu request the pleasure of your company as they begin their journey together. 27 January 2027 · Tulsi Heera Palace, Varanasi">
 <meta property="og:site_name" content="Manu ki Aakanksha">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manukiaakanksha.online/">
@@ -388,17 +388,21 @@ const CFG={
   groomFather:"Mr. Manoj",      // e.g. "Mr. Rakesh Kumar" → "Son of Mr. Rakesh Kumar & Mrs. Namrata"
   families:"",         // e.g. "The Verma & Sharma families"
   reception:"",        // e.g. "Friday, 29 January 2027 · 7:00 PM · Hotel name, Varanasi · Dress: Indo-western"
-  photos:[],           // [{src:"photo2.jpg",cap:"..."}] — files published beside this page, or data: URIs
+  photos:[{src:"story-1.jpg",cap:"Two souls, one beautiful beginning"},
+          {src:"story-2.jpg",cap:"Every glance was leading us here"},
+          {src:"story-4.jpg",cap:"Every moment together, a celebration"},
+          {src:"story-3.jpg",cap:"And now, our forever begins"}],           // [{src:"photo2.jpg",cap:"..."}] — files published beside this page, or data: URIs
   music:"",            // "song.mp3" beside this page, or a data: URI
-  youtube:""           // shown as "Our Song" only when no MP3 is set
+  youtube:"",          // shown as "Our Song" only when no MP3 is set
+  tune:true            // no MP3: play the built-in happy santoor + dholak tune
 };
 const CAPS=["Two souls, one beautiful beginning","Every glance was leading us here","Written in the stars, blessed in Varanasi","And now, our forever begins"];
 const EVENTS=[
- {n:"Mata Ki Chowki",k:"chowki",svg:1,day:"Sunday, 24 January 2027",t:"3:00 PM onwards",p:"Home Sweet Home",dress:"Ethnic",col:"Red",c:["#b3202f"]},
+ {n:"Mata Ki Chowki",k:"chowki",ph:["chowki.webp"],day:"Sunday, 24 January 2027",t:"3:00 PM onwards",p:"Home Sweet Home",dress:"Ethnic",col:"Red",c:["#b3202f"]},
  {n:"Haldi",k:"haldi",day:"Monday, 25 January 2027",t:"1:00 PM",p:"Home Sweet Home",dress:"Ethnic or Indo-western",col:"Yellow",c:["#f2c230"],ph:["haldi.jpg"]},
  {n:"Mehendi",k:"mehendi",day:"Tuesday, 26 January 2027",t:"10:00 AM",p:"Home Sweet Home",dress:"Ethnic",col:"Green",c:["#4f8a3c"],ph:["mehendi.jpg"]},
  {n:"Sangeet",k:"sangeet",day:"Tuesday, 26 January 2027",t:"6:00 PM",p:"Home Sweet Home",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sangeet.jpg"]},
- {n:"Baraat",k:"baraat",svg:1,day:"Wednesday, 27 January 2027",t:"7:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"]},
+ {n:"Baraat",k:"baraat",ph:["baraat.webp"],day:"Wednesday, 27 January 2027",t:"7:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"]},
  {n:"Jaimala",k:"jaimala",day:"Wednesday, 27 January 2027",t:"8:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["jaimala.jpg"]},
  {n:"Saat Phere",k:"pheras",day:"Wednesday night, 27 January 2027",t:"3:00 AM (early hours of Thursday, 28 Jan)",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sindoor.jpg"]}
 ];
@@ -513,8 +517,82 @@ if(CFG.music)steps.push(()=>withT(new Promise(r=>{aud.addEventListener('canplayt
 ['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});const gate=$('gate'),book=$('book');document.body.style.overflow='hidden';
 gate.addEventListener('pointermove',e=>{gate.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));gate.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+/* ---- Tune: a cheerful santoor + dholak melody played live with WebAudio (no song file, no copyright) ---- */
+const Tune=(()=>{
+  let ctx,master,echo,step=0,next=0,timer=null,playing=false,noise;
+  const BPM=104,E=60/BPM/2;                       /* one eighth note */
+  const D4=293.66,f=s=>D4*Math.pow(2,s/12);       /* semitones from D4 */
+  const _=null;
+  /* 16 bars, 8 eighths each, in D major: A A' B A'' */
+  const MEL=[
+    [7,9,11,12,11,9,7,_],[9,7,4,7,9,_,_,_],[7,9,11,12,14,12,11,9],[7,_,4,_,7,_,_,_],
+    [7,9,11,12,11,9,7,_],[9,7,4,7,9,_,11,_],[12,11,9,7,9,11,12,14],[12,_,_,_,_,_,_,_],
+    [12,12,14,12,11,12,9,_],[11,11,12,11,9,11,7,_],[9,11,12,14,16,14,12,11],[12,_,11,9,7,_,_,_],
+    [7,9,11,12,11,9,7,_],[9,7,4,7,9,_,11,12],[14,12,11,9,7,4,2,4],[0,_,_,_,_,_,_,_]];
+  const ROOT=[0,5,0,7, 0,5,7,0, 5,0,7,7, 0,5,7,0];  /* D G D A ... */
+  const DRUM=['dha','ge','na','ti','na','ka','dhi','na']; /* keherwa */
+
+  function init(){
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+    ctx=new AC();
+    const comp=ctx.createDynamicsCompressor();comp.connect(ctx.destination);
+    master=ctx.createGain();master.gain.value=0;master.connect(comp);
+    echo=ctx.createDelay(1);echo.delayTime.value=E*3;
+    const fb=ctx.createGain();fb.gain.value=.28;const wet=ctx.createGain();wet.gain.value=.22;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+    echo.connect(lp);lp.connect(fb);fb.connect(echo);lp.connect(wet);wet.connect(master);
+    const len=ctx.sampleRate*.5,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1; noise=b;
+    drone(); return true}
+
+  /* soft tanpura-like drone on D and A */
+  function drone(){
+    const g=ctx.createGain();g.gain.value=.035;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=2;
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.13;lg.gain.value=280;
+    lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+    [f(-24),f(-17),f(-12)].forEach((hz,i)=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.detune.value=(i-1)*4;o.connect(lp);o.start()});
+    lp.connect(g);g.connect(master)}
+
+  /* santoor-ish struck string: bright partials, quick exponential decay */
+  function pluck(t,hz,vol,dur){
+    const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    g.connect(master);g.connect(echo);
+    [[1,1,'triangle'],[2,.35,'sine'],[3,.12,'sine'],[1.003,.5,'sine']].forEach(([m,a,type])=>{
+      const o=ctx.createOscillator(),og=ctx.createGain();o.type=type;o.frequency.value=hz*m;og.gain.value=a;
+      o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.05)})}
+
+  function thump(t,from,to,vol,dur){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+dur*.6);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+  function tap(t,vol,freq){
+    const s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;
+    bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=1.4;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);
+    s.connect(bp);bp.connect(g);g.connect(master);s.start(t);s.stop(t+.1)}
+  function drum(t,k){
+    if(k==='dha'||k==='dhi'){thump(t,150,58,.55,.32);tap(t,.12,3200)}
+    else if(k==='ge')thump(t,110,62,.35,.22);
+    else tap(t,k==='na'?.2:.11,k==='na'?3600:5200)}
+
+  function schedule(t){
+    const bar=Math.floor(step/8),i=step%8;
+    drum(t,DRUM[i]);
+    if(bar>=1){                                    /* one bar of dholak, then the tune */
+      const m=(bar-1)%16,n=MEL[m][i];
+      if(n!==null)pluck(t,f(n),.16,1.1);
+      if(i===0||i===4)pluck(t,f(ROOT[m]-24),.2,1.4);
+      if(i===2||i===6)pluck(t,f(ROOT[m]-12+(i===6?7:4)),.06,.6)}
+    step++}
+  function tick(){while(next<ctx.currentTime+.2){schedule(next);next+=E}}
+
+  function fade(to,s){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(to,t+s)}
+  function start(){if(!ctx&&!init())return false;ctx.resume();next=ctx.currentTime+.1;timer=setInterval(tick,25);fade(.55,3);playing=true;return true}
+  function pause(){if(!ctx||!playing)return;playing=false;fade(0,.5);setTimeout(()=>{if(!playing){clearInterval(timer);timer=null;ctx.suspend()}},550)}
+  function resume(){if(!ctx)return start();if(playing)return;playing=true;ctx.resume().then(()=>{if(!timer){next=ctx.currentTime+.05;timer=setInterval(tick,25)}fade(.55,1.2)})}
+  return{start,pause,resume,get playing(){return playing}}
+})();
 let opened=false,actx,gain;
-function startMusic(){if(!CFG.music)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();const src=actx.createMediaElementSource(aud);gain=actx.createGain();gain.gain.value=0;src.connect(gain).connect(actx.destination);gain.gain.setValueAtTime(0,actx.currentTime);gain.gain.linearRampToValueAtTime(.6,actx.currentTime+3.5)}}catch(e){}
+function startMusic(){if(!CFG.music){if(CFG.tune&&Tune.start())setMus(true);return}try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();const src=actx.createMediaElementSource(aud);gain=actx.createGain();gain.gain.value=0;src.connect(gain).connect(actx.destination);gain.gain.setValueAtTime(0,actx.currentTime);gain.gain.linearRampToValueAtTime(.6,actx.currentTime+3.5)}}catch(e){}
   const p=aud.play();if(p&&p.catch)p.catch(()=>setMus(false));setMus(true)}
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const toTop=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
@@ -529,6 +607,8 @@ function petals(n){for(let i=0;i<n;i++){const p=document.createElement('span');p
 const mus=$('mus');
 function setMus(on){mus.classList.toggle('playing',on);$('ml').textContent=on?'Pause':'Play';mus.setAttribute('aria-label',on?'Pause music':'Play music')}
 if(CFG.music){mus.hidden=false;mus.onclick=()=>{if(aud.paused){if(actx&&actx.state==='suspended')actx.resume();if(gain){gain.gain.cancelScheduledValues(actx.currentTime);gain.gain.setValueAtTime(0,actx.currentTime);gain.gain.linearRampToValueAtTime(.6,actx.currentTime+1.5)}const p=aud.play();if(p&&p.catch)p.catch(()=>{});setMus(true)}else{if(gain){gain.gain.setValueAtTime(gain.gain.value,actx.currentTime);gain.gain.linearRampToValueAtTime(0,actx.currentTime+.6);setTimeout(()=>aud.pause(),620)}else aud.pause();setMus(false)}}}
+else if(CFG.tune){mus.hidden=false;mus.onclick=()=>{if(Tune.playing){Tune.pause();setMus(false)}else{Tune.resume();setMus(true)}};
+  let hidPaused=false;document.addEventListener('visibilitychange',()=>{if(document.hidden&&Tune.playing){Tune.pause();hidPaused=true}else if(!document.hidden&&hidPaused){hidPaused=false;Tune.resume()}})}
 else if(CFG.youtube){$('yt').href=CFG.youtube;$('yt').hidden=false}
 
 /* ---- Save the date scroll ---- */
@@ -550,7 +630,32 @@ const T=new Date('2027-01-27T19:00:00+05:30').getTime();
 const cd=()=>{const ms=T-Date.now();if(ms<=0){$('cdl').innerHTML='<b>The celebrations have begun</b>';return}const s=Math.floor(ms/1000);
   $('cdl').innerHTML=`<b>${Math.floor(s/86400)}</b> <small>days</small> · <b>${String(Math.floor(s%86400/3600)).padStart(2,'0')}</b> <small>hrs</small> · <b>${String(Math.floor(s%3600/60)).padStart(2,'0')}</b> <small>min</small> · <b>${String(s%60).padStart(2,'0')}</b> <small>sec</small>`};
 cd();setInterval(cd,1000);
-$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Aakanksha & Manu — Wedding')+'&dates=20270127T133000Z/20270127T223000Z&location='+encodeURIComponent('Tulsi Heera Palace, 52 Bigha, Lalpur Road, Gokul Gaushala, Varanasi, Uttar Pradesh')+'&details='+encodeURIComponent('Baraat 7:00 PM · Jaimala 8:00 PM · Saat Phere 3:00 AM\nMap: https://maps.app.goo.gl/BVefZeDMjKoX5SVS7');
+/* Add to calendar: open the "new event" screen already set to the wedding date.
+   Android -> native calendar insert screen (intent), iPhone/iPad/Mac Safari -> .ics sheet, others -> Google Calendar form */
+const EV={title:'Aakanksha & Manu — Wedding',
+  start:Date.UTC(2027,0,27,13,30),end:Date.UTC(2027,0,27,22,30),   /* 7:00 PM – 4:00 AM IST */
+  loc:'Tulsi Heera Palace, 52 Bigha, Lalpur Road, Gokul Gaushala, Varanasi, Uttar Pradesh',
+  desc:'Baraat 7:00 PM · Jaimala 8:00 PM · Saat Phere 3:00 AM\nMap: https://maps.app.goo.gl/BVefZeDMjKoX5SVS7'};
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV.title)+'&dates=20270127T133000Z/20270127T223000Z&ctz=Asia/Kolkata&location='+encodeURIComponent(EV.loc)+'&details='+encodeURIComponent(EV.desc);
+$('cal').href=gcal;
+$('cal').addEventListener('click',e=>{
+  const ua=navigator.userAgent;
+  if(/Android/i.test(ua)){
+    e.preventDefault();
+    const x=s=>encodeURIComponent(s).replace(/;/g,'%3B');
+    location.href='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event'
+      +';l.beginTime='+EV.start+';l.endTime='+EV.end+';S.title='+x(EV.title)+';S.eventLocation='+x(EV.loc)
+      +';S.description='+x(EV.desc)+';S.browser_fallback_url='+encodeURIComponent(gcal)+';end';
+  }else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua))){
+    e.preventDefault();
+    const esc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//manukiaakanksha//invite//EN','METHOD:PUBLISH','BEGIN:VEVENT',
+      'UID:wedding-20270127@manukiaakanksha.online','DTSTAMP:20261209T000000Z','DTSTART:20270127T133000Z','DTEND:20270127T223000Z',
+      'SUMMARY:'+esc(EV.title),'LOCATION:'+esc(EV.loc),'DESCRIPTION:'+esc(EV.desc),
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc(EV.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  }
+});
 
 /* ---- 3D carousel ---- */
 const CAR={};
@@ -576,7 +681,7 @@ function carousel(id,html,auto){const w=$(id),n=html.length;w.innerHTML=html.map
 document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>CAR[b.dataset.c]&&CAR[b.dataset.c](+b.dataset.s)));
 
 function buildEvents(){carousel('evc',EVENTS.map(e=>{const sw=e.c[0]==='any'?'conic-gradient(#b3202f,#f2c230,#4f8a3c,#2f6fb0,#8a3fa0,#e3899a,#b3202f)':e.c.length>1?`linear-gradient(135deg,${e.c[0]} 50%,${e.c[1]} 50%)`:e.c[0];
-  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'?'top:-8%;height:108%':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
+  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'||src==='baraat.webp'?'top:-8%;height:108%':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
   return `<article class="ec">${bg}<div class="ov"><h3>${esc(e.n)}</h3><div class="info"><div class="ic">${ICONS[e.k]}</div><div class="dy">${esc(e.day)}</div><div class="row"><b>Time</b><span>${esc(e.t)}</span></div><div class="row"><b>Place</b><span>${esc(e.p)}</span></div>
   <div class="row"><b>Dress</b><span class="sw"><i style="background:${sw}"></i>${esc(e.dress)} · ${esc(e.col)}</span></div></div></div></article>`}),true)}
 function buildStory(){const g=[['#f8d9d6','#c76f80'],['#f3e1c4','#b8924f'],['#f6d2cf','#8a2a3f'],['#fbe6d6','#d9957f']];
