@@ -388,11 +388,14 @@ const CFG={
   groomFather:"Mr. Manoj",      // e.g. "Mr. Rakesh Kumar" → "Son of Mr. Rakesh Kumar & Mrs. Namrata"
   families:"",         // e.g. "The Verma & Sharma families"
   reception:"",        // e.g. "Friday, 29 January 2027 · 7:00 PM · Hotel name, Varanasi · Dress: Indo-western"
-  photos:[{src:"story-1.jpg",cap:"Two souls, one beautiful beginning"},
+  photos:[{src:"story-6.jpg",cap:"It all began with a sweet “Baat Pakki”"},
+          {src:"story-1.jpg",cap:"Two souls, one beautiful beginning"},
+          {src:"story-5.jpg",cap:"Laughing our way into forever"},
           {src:"story-2.jpg",cap:"Every glance was leading us here"},
           {src:"story-4.jpg",cap:"Every moment together, a celebration"},
           {src:"story-3.jpg",cap:"And now, our forever begins"}],           // [{src:"photo2.jpg",cap:"..."}] — files published beside this page, or data: URIs
-  music:"",            // "song.mp3" beside this page, or a data: URI
+  music:"song.mp4",    // "song.mp3" beside this page, or a data: URI (mp4/m4a audio works too)
+  musicEnd:34.9,       // seconds: loop back here (skips the silence at the end of the clip); 0 = play to the end
   youtube:"",          // shown as "Our Song" only when no MP3 is set
   tune:true            // no MP3: play the built-in happy santoor + dholak tune
 };
@@ -504,6 +507,11 @@ EVENTS.filter(e=>!e.ph&&!e.svg).forEach(e=>steps.push(()=>{IMG['sc_'+e.k]=scene(
 EVENTS.forEach(e=>(e.ph||[]).forEach(src=>steps.push(()=>withT(new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(r,r)};im.onerror=r;im.src=src}),10000))));
 CFG.photos.forEach(p=>steps.push(()=>withT(new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=p.src}),8000)));
 const aud=$('aud');
+/* loop the clip at CFG.musicEnd with a short fade out/in so the jump isn't abrupt */
+if(CFG.music&&CFG.musicEnd){let looping=false;aud.addEventListener('timeupdate',()=>{
+  if(looping||aud.currentTime<CFG.musicEnd-.8)return;looping=true;
+  if(gain){const t=actx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.7)}
+  setTimeout(()=>{aud.currentTime=0;if(gain){const t=actx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.6,t+1.2)}looping=false},720)})}
 if(CFG.music)steps.push(()=>withT(new Promise(r=>{aud.addEventListener('canplaythrough',r,{once:true});aud.addEventListener('error',r,{once:true});aud.src=CFG.music;aud.load()}),9000));
 
 (async()=>{for(const s of steps){await s();prog();await wait()}
