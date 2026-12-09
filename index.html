@@ -99,6 +99,7 @@ h2{font:italic 500 clamp(30px,8.5vw,40px)/1.1 "Playfair Display",Georgia,serif;c
 .cf::before{content:"";position:absolute;inset:12px;border:2px solid #c9a15a;border-radius:3px 8px 8px 3px;box-shadow:inset 0 0 0 4px rgba(0,0,0,0),inset 0 0 0 5px #c9a15a55}
 .cf::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 48%,transparent 60%)}
 .cf svg{width:46%;aspect-ratio:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.cf .clogo{width:52%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #c9a15a,0 0 0 5px rgba(201,161,90,.25),0 6px 14px rgba(0,0,0,.45)}
 .cf .ct{font:italic 500 18px "Playfair Display",serif;color:#ecd39b;text-align:center;line-height:1.3;position:relative}
 .cb{transform:rotateY(180deg);background:linear-gradient(270deg,#e9dac2,#fff7ec 20%);border:1px solid #e6d3b4}
 .ld{position:absolute;bottom:calc(9vh + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--wine)}
@@ -113,7 +114,7 @@ h2{font:italic 500 clamp(30px,8.5vw,40px)/1.1 "Playfair Display",Georgia,serif;c
   <div class="gr" style="--k:-10px;right:-6%;top:28%;width:36vw;max-width:180px;opacity:.7"><img data-r="softB" alt="" style="animation-delay:-3s"></div>
   <div class="book" id="book" role="button" tabindex="0" aria-label="Tap the book to open the invitation">
    <div class="pg"><svg><use href="#medal"/></svg><div class="t">Shubh Vivah</div></div>
-   <div class="cover"><div class="cf"><svg viewBox="0 0 100 100"><use href="#gan"/></svg><div class="ct">Aakanksha<br><span style="font-size:13px">weds</span><br>Manu</div></div><div class="cb"></div></div>
+   <div class="cover"><div class="cf"><img class="clogo" src="couple-logo-192.png" alt=""><div class="ct">Aakanksha<br><span style="font-size:13px">weds</span><br>Manu</div></div><div class="cb"></div></div>
   </div>
   <div class="gr" style="--k:34px;left:-14%;bottom:-6%;width:62vw;max-width:300px"><img data-r="softB" alt="" style="animation-delay:-2s"></div>
   <div class="gr" style="--k:28px;right:-16%;bottom:8%;width:52vw;max-width:260px"><img data-r="softW" alt="" style="animation-delay:-5s"></div>
@@ -515,8 +516,10 @@ gate.addEventListener('pointermove',e=>{gate.style.setProperty('--px',(e.clientX
 let opened=false,actx,gain;
 function startMusic(){if(!CFG.music)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();const src=actx.createMediaElementSource(aud);gain=actx.createGain();gain.gain.value=0;src.connect(gain).connect(actx.destination);gain.gain.setValueAtTime(0,actx.currentTime);gain.gain.linearRampToValueAtTime(.6,actx.currentTime+3.5)}}catch(e){}
   const p=aud.play();if(p&&p.catch)p.catch(()=>setMus(false));setMus(true)}
-function openBook(){if(opened||!gate.classList.contains('ready'))return;opened=true;startMusic();gate.classList.add('opening');
-  setTimeout(()=>{gate.classList.add('zoom');document.body.style.overflow='';document.body.classList.add('open');$('p1').classList.add('go');petals(34)},1250);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const toTop=()=>window.scrollTo({top:0,left:0,behavior:'instant'});
+function openBook(){if(opened||!gate.classList.contains('ready'))return;opened=true;toTop();startMusic();gate.classList.add('opening');
+  setTimeout(()=>{gate.classList.add('zoom');document.body.style.overflow='';toTop();document.body.classList.add('open');$('p1').classList.add('go');petals(34)},1250);
   setTimeout(()=>gate.style.display='none',2700)}
 book.addEventListener('click',openBook);book.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}});
 
