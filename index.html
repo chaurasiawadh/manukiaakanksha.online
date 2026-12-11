@@ -15,7 +15,9 @@
 <meta property="og:site_name" content="Manu Ki Aakanksha">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manukiaakanksha.online/">
-<meta property="og:image" content="https://manukiaakanksha.online/og-image.jpg">
+<meta property="og:image" content="https://manukiaakanksha.online/og-cover.jpg">
+<meta property="og:image:alt" content="Manu &amp; Aakanksha are getting married · 27.01.27">
+<meta name="twitter:image" content="https://manukiaakanksha.online/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -402,11 +404,11 @@ const CFG={
 const CAPS=["Two souls, one beautiful beginning","Every glance was leading us here","Written in the stars, blessed in Varanasi","And now, our forever begins"];
 const EVENTS=[
  {n:"Mata Ki Chowki",k:"chowki",ph:["chowki.webp"],day:"Sunday, 24 January 2027",t:"3:00 PM onwards",p:"Home Sweet Home",dress:"Ethnic",col:"Red",c:["#b3202f"]},
- {n:"Haldi",k:"haldi",day:"Monday, 25 January 2027",t:"1:00 PM",p:"Home Sweet Home",dress:"Ethnic or Indo-western",col:"Yellow",c:["#f2c230"],ph:["haldi.jpg"]},
+ {n:"Haldi",k:"haldi",day:"Monday, 25 January 2027",t:"1:00 PM",p:"Home Sweet Home",dress:"Ethnic or Indo-western",col:"Yellow",c:["#f2c230"],ph:["haldi-card.webp"]},
  {n:"Mehendi",k:"mehendi",day:"Tuesday, 26 January 2027",t:"10:00 AM",p:"Home Sweet Home",dress:"Ethnic",col:"Green",c:["#4f8a3c"],ph:["mehendi.jpg"]},
- {n:"Sangeet",k:"sangeet",day:"Tuesday, 26 January 2027",t:"6:00 PM",p:"Home Sweet Home",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sangeet.jpg"]},
+ {n:"Sangeet",k:"sangeet",day:"Tuesday, 26 January 2027",t:"6:00 PM",p:"Home Sweet Home",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sangeet-card.webp"]},
  {n:"Baraat",k:"baraat",ph:["baraat.webp"],day:"Wednesday, 27 January 2027",t:"7:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"]},
- {n:"Jaimala",k:"jaimala",day:"Wednesday, 27 January 2027",t:"8:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["jaimala.jpg"]},
+ {n:"Jaimala",k:"jaimala",day:"Wednesday, 27 January 2027",t:"8:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["jaimala-card.webp"]},
  {n:"Saat Phere",k:"pheras",day:"Wednesday night, 27 January 2027",t:"3:00 AM (early hours of Thursday, 28 Jan)",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sindoor.jpg"]}
 ];
 const ICONS={
@@ -689,7 +691,7 @@ function carousel(id,html,auto){const w=$(id),n=html.length;w.innerHTML=html.map
 document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>CAR[b.dataset.c]&&CAR[b.dataset.c](+b.dataset.s)));
 
 function buildEvents(){carousel('evc',EVENTS.map(e=>{const sw=e.c[0]==='any'?'conic-gradient(#b3202f,#f2c230,#4f8a3c,#2f6fb0,#8a3fa0,#e3899a,#b3202f)':e.c.length>1?`linear-gradient(135deg,${e.c[0]} 50%,${e.c[1]} 50%)`:e.c[0];
-  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'||src==='baraat.webp'?'top:-8%;height:108%':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
+  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'||src==='baraat.webp'||src==='jaimala-card.webp'||src==='sangeet-card.webp'?'top:-8%;height:108%':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
   return `<article class="ec">${bg}<div class="ov"><h3>${esc(e.n)}</h3><div class="info"><div class="ic">${ICONS[e.k]}</div><div class="dy">${esc(e.day)}</div><div class="row"><b>Time</b><span>${esc(e.t)}</span></div><div class="row"><b>Place</b><span>${esc(e.p)}</span></div>
   <div class="row"><b>Dress</b><span class="sw"><i style="background:${sw}"></i>${esc(e.dress)} · ${esc(e.col)}</span></div></div></div></article>`}),true)}
 function buildStory(){const g=[['#f8d9d6','#c76f80'],['#f3e1c4','#b8924f'],['#f6d2cf','#8a2a3f'],['#fbe6d6','#d9957f']];
