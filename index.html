@@ -116,7 +116,7 @@ h2{font:italic 500 clamp(30px,8.5vw,40px)/1.1 "Playfair Display",Georgia,serif;c
   <div class="gr" style="--k:-10px;right:-6%;top:28%;width:36vw;max-width:180px;opacity:.7"><img data-r="softB" alt="" style="animation-delay:-3s"></div>
   <div class="book" id="book" role="button" tabindex="0" aria-label="Tap the book to open the invitation">
    <div class="pg"><svg><use href="#medal"/></svg><div class="t">Shubh Vivah</div></div>
-   <div class="cover"><div class="cf"><img class="clogo" src="couple-logo-192.png" alt=""><div class="ct">Aakanksha<br><span style="font-size:13px">weds</span><br>Manu</div></div><div class="cb"></div></div>
+   <div class="cover"><div class="cf"><img class="clogo" src="cover-logo.png" alt=""><div class="ct">Aakanksha<br><span style="font-size:13px">weds</span><br>Manu</div></div><div class="cb"></div></div>
   </div>
   <div class="gr" style="--k:34px;left:-14%;bottom:-6%;width:62vw;max-width:300px"><img data-r="softB" alt="" style="animation-delay:-2s"></div>
   <div class="gr" style="--k:28px;right:-16%;bottom:8%;width:52vw;max-width:260px"><img data-r="softW" alt="" style="animation-delay:-5s"></div>
@@ -403,11 +403,11 @@ const CAPS=["Two souls, one beautiful beginning","Every glance was leading us he
 const EVENTS=[
  {n:"Mata Ki Chowki",k:"chowki",ph:["chowki.webp"],day:"Sunday, 24 January 2027",t:"3:00 PM onwards",p:"Home Sweet Home",dress:"Ethnic",col:"Red",c:["#b3202f"]},
  {n:"Haldi",k:"haldi",day:"Monday, 25 January 2027",t:"1:00 PM",p:"Home Sweet Home",dress:"Ethnic or Indo-western",col:"Yellow",c:["#f2c230"],ph:["haldi-card.webp"]},
- {n:"Mehendi",k:"mehendi",day:"Tuesday, 26 January 2027",t:"10:00 AM",p:"Home Sweet Home",dress:"Ethnic",col:"Green",c:["#4f8a3c"],ph:["mehendi.jpg"]},
+ {n:"Mehendi",k:"mehendi",day:"Tuesday, 26 January 2027",t:"10:00 AM",p:"Home Sweet Home",dress:"Ethnic",col:"Green",c:["#4f8a3c"],ph:["mehendi-card.webp"]},
  {n:"Sangeet",k:"sangeet",day:"Tuesday, 26 January 2027",t:"6:00 PM",p:"Home Sweet Home",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sangeet-card.webp"]},
  {n:"Baraat",k:"baraat",ph:["baraat.webp"],day:"Wednesday, 27 January 2027",t:"7:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"]},
  {n:"Jaimala",k:"jaimala",day:"Wednesday, 27 January 2027",t:"8:00 PM",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["jaimala-card.webp"]},
- {n:"Saat Phere",k:"pheras",day:"Wednesday night, 27 January 2027",t:"3:00 AM (early hours of Thursday, 28 Jan)",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["sindoor.jpg"]}
+ {n:"Saat Phere",k:"pheras",day:"Wednesday night, 27 January 2027",t:"3:00 AM (early hours of Thursday, 28 Jan)",p:"Tulsi Heera Palace, Varanasi",dress:"Ethnic",col:"Colour of your choice",c:["any"],ph:["pheras.jpg"]}
 ];
 const ICONS={
  chowki:'<svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 20h20c-1 5-5 7-10 7s-9-2-10-7z" fill="#b8924f"/><g class="flk"><path d="M15 4c4 5 5 9 0 14-5-5-4-9 0-14z" fill="#f2a12a"/><path d="M15 10c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#ffe38a"/></g></svg>',
@@ -689,7 +689,7 @@ function carousel(id,html,auto){const w=$(id),n=html.length;w.innerHTML=html.map
 document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>CAR[b.dataset.c]&&CAR[b.dataset.c](+b.dataset.s)));
 
 function buildEvents(){carousel('evc',EVENTS.map(e=>{const sw=e.c[0]==='any'?'conic-gradient(#b3202f,#f2c230,#4f8a3c,#2f6fb0,#8a3fa0,#e3899a,#b3202f)':e.c.length>1?`linear-gradient(135deg,${e.c[0]} 50%,${e.c[1]} 50%)`:e.c[0];
-  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'||src==='baraat.webp'||src==='jaimala-card.webp'||src==='sangeet-card.webp'?'top:-8%;height:108%':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
+  const bg=e.ph?e.ph.map((src,i)=>`<div class="bgi pic${i?' b2':''}" style="background-image:url('${esc(src)}');${src==='sindoor.jpg'||src==='baraat.webp'||src==='jaimala-card.webp'||src==='sangeet-card.webp'?'top:-8%;height:108%':src==='pheras.jpg'?'top:0;height:100%;background-position:center top':''}"></div>`).join(''):e.svg?`<div class="bgi">${e.k==='chowki'?CHOWKI:BARAAT}</div>`:`<div class="bgi" style="background-image:url(${IMG['sc_'+e.k]})"></div>`;
   return `<article class="ec">${bg}<div class="ov"><h3>${esc(e.n)}</h3><div class="info"><div class="ic">${ICONS[e.k]}</div><div class="dy">${esc(e.day)}</div><div class="row"><b>Time</b><span>${esc(e.t)}</span></div><div class="row"><b>Place</b><span>${esc(e.p)}</span></div>
   <div class="row"><b>Dress</b><span class="sw"><i style="background:${sw}"></i>${esc(e.dress)} · ${esc(e.col)}</span></div></div></div></article>`}),true)}
 function buildStory(){const g=[['#f8d9d6','#c76f80'],['#f3e1c4','#b8924f'],['#f6d2cf','#8a2a3f'],['#fbe6d6','#d9957f']];
